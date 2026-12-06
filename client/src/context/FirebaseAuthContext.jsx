@@ -19,7 +19,10 @@ export function FirebaseAuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => onAuthStateChanged(auth, (u) => { setUser(u); setLoading(false); }), []);
+  useEffect(() => {
+    if (!auth) { setLoading(false); return undefined; }
+    return onAuthStateChanged(auth, (u) => { setUser(u); setLoading(false); });
+  }, []);
 
   const signUp = async (name, email, password) => {
     const { user: u } = await createUserWithEmailAndPassword(auth, email, password);
